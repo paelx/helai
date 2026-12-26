@@ -9,13 +9,16 @@ Dibuat dari template pweb_4309
 
 Yang perlu diisi sendiri (index.php):
 - $anggota : nama, NIM, dan foto anggota kelompok (foto disimpan di folder img/)
-- $jadwal  : jam buka toko
 
 Perubahan dari template:
-- article (judul, isi)  -> product (nama, harga, ukuran, deskripsi)
-- schedule kuliah       -> jam buka toko
+- article (judul, isi)  -> product (nama, harga, type, ukuran)
+- gallery               -> gambar product tanpa harga
+- schedule              -> dihapus
+- about me              -> anggota kelompok
 - index1.php            -> index.php
+- tampilan baru (css/style.css, js/main.js), termasuk halaman login
 - foto profil & ganti password sudah berfungsi
 - ditambah pencarian product (jQuery AJAX)
 
+Tampilan memakai Bootstrap, ikon, dan font dari internet, jadi laptop harus online.
 Gambar maksimal 500KB, format JPG/PNG/GIF.

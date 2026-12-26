@@ -13,19 +13,15 @@ $stmt->close();
 $foto_lama = ($data_user && $data_user['foto'] != '') ? $data_user['foto'] : '';
 $foto_tampil = ($foto_lama != '' && file_exists('img/' . $foto_lama)) ? $foto_lama : 'profile.jpg';
 ?>
-<div class="container">
-    <form action="" method="post" enctype="multipart/form-data">
-        <?= csrf_input() ?>
-        <input type="file" name="foto" class="form-control my-4 py-2" accept=".jpg,.jpeg,.png,.gif" required>
-        <div class="text-center">
-            <img src="img/<?= e($foto_tampil) ?>" class="rounded-circle border shadow" style="object-fit: cover;" alt="Foto profil" width="220" height="220" style="object-fit: cover;" />
-            <p class="text-body-secondary mt-2"><small>Foto saat ini (maks. 500KB, format JPG/JPEG/PNG/GIF)</small></p>
-        </div>
-        <div class="text-center my-3 d-grid">
-            <input type="submit" value="Ganti Foto" name="simpan" class="btn btn-primary rounded-4">
-        </div>
-    </form>
-</div>
+<form action="" method="post" enctype="multipart/form-data" class="isian">
+    <?= csrf_input() ?>
+    <img src="img/<?= e($foto_tampil) ?>" class="mb-3" style="object-fit: cover;" alt="Foto profil saat ini" width="220" height="220" />
+    <div class="mb-4">
+        <label for="foto" class="form-label">Foto baru (maks. 500KB, JPG/PNG/GIF)</label>
+        <input type="file" id="foto" name="foto" class="form-control" accept=".jpg,.jpeg,.png,.gif" required>
+    </div>
+    <input type="submit" value="Ganti Foto" name="simpan" class="btn btn-primary">
+</form>
 
 <?php
 //jika tombol Ganti Foto diklik

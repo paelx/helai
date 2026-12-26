@@ -1,41 +1,29 @@
 <?php
-$sql1 = "SELECT * FROM product ORDER BY tanggal DESC";
-$hasil1 = $conn->query($sql1);
-
-$jumlah_product = $hasil1->num_rows;
-
-$sql2 = "SELECT * FROM gallery ORDER BY tanggal DESC";
-$hasil2 = $conn->query($sql2);
-
-$jumlah_gallery = $hasil2->num_rows;
+//jumlah data dan 4 gambar terbaru dari tabel product dan gallery
+$ringkasan = [];
+foreach (["product" => "Product", "gallery" => "Gallery"] as $tabel => $judul) {
+    $ringkasan[$tabel] = [
+        "judul" => $judul,
+        "jumlah" => $conn->query("SELECT COUNT(*) FROM $tabel")->fetch_row()[0],
+        "gambar" => $conn->query("SELECT gambar FROM $tabel WHERE gambar != '' ORDER BY tanggal DESC LIMIT 4")->fetch_all(MYSQLI_ASSOC),
+    ];
+}
 ?>
-<div class="row row-cols-1 row-cols-md-4 g-4 justify-content-center pt-4">
-    <div class="col">
-        <div class="card border border-primary mb-3 shadow" style="max-width: 18rem;">
-            <div class="card-body">
-                <div class="d-flex justify-content-between">
-                    <div class="p-3">
-                        <h5 class="card-title"><i class="bi bi-bag"></i> Product</h5> 
-                    </div>
-                    <div class="p-3">
-                        <span class="badge rounded-pill text-bg-primary fs-2"><?= $jumlah_product?></span>
-                    </div> 
+<div class="row g-4">
+    <?php foreach ($ringkasan as $tabel => $r) { ?>
+        <div class="col-md-6">
+            <div class="panel">
+                <h2 class="h4 mb-1"><?= $r["judul"] ?></h2>
+                <p class="mb-0"><span class="angka"><?= $r["jumlah"] ?></span> <?= ($tabel == "product") ? "baju dijual" : "gambar tampil" ?></p>
+                <div class="panel-gambar">
+                    <?php foreach ($r["gambar"] as $g) {
+                        if (file_exists('img/' . $g["gambar"])) { ?>
+                            <img src="img/<?= e($g["gambar"]) ?>" width="120" height="120" alt="" />
+                    <?php }
+                    } ?>
                 </div>
+                <a href="admin.php?page=<?= $tabel ?>" class="btn btn-primary">Kelola <?= $r["judul"] ?></a>
             </div>
         </div>
-    </div> 
-    <div class="col">
-        <div class="card border border-primary mb-3 shadow" style="max-width: 18rem;">
-            <div class="card-body">
-                <div class="d-flex justify-content-between">
-                    <div class="p-3">
-                        <h5 class="card-title"><i class="bi bi-camera"></i> Gallery</h5> 
-                    </div>
-                    <div class="p-3">
-                        <span class="badge rounded-pill text-bg-primary fs-2"><?= $jumlah_gallery?></span>
-                    </div> 
-                </div>
-            </div>
-        </div>
-    </div> 
+    <?php } ?>
 </div>

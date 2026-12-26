@@ -2,7 +2,7 @@
 //jam tersimpan sesuai WIB
 date_default_timezone_set('Asia/Jakarta');
 
-$servername = "localhost";
+$servername = "127.0.0.1";
 $username = "root";
 $password = "";
 $db = "toko_baju";
@@ -67,6 +67,33 @@ if (!function_exists('ambil_gambar')) {
         if ($nama != '' && is_file($file)) {
             unlink($file);
         }
+    }
+}
+
+//fungsi bantu: tombol pagination, dipakai product_data.php dan gallery_data.php
+if (!function_exists('pagination')) {
+    function tombol_halaman($tujuan, $teks, $label, $status = '')
+    {
+        $mati = ($status == 'disabled') ? ' disabled' : '';
+        $aktif = ($status == 'active') ? ' aria-current="page"' : '';
+        return '<li class="page-item ' . $status . '"><button type="button" class="page-link halaman" data-hlm="' . $tujuan . '" aria-label="' . $label . '"' . $mati . $aktif . '>' . $teks . '</button></li>';
+    }
+
+    function pagination($hlm, $jumlah_page)
+    {
+        $awal = ($hlm <= 1) ? 'disabled' : '';
+        $akhir = ($hlm >= $jumlah_page) ? 'disabled' : '';
+
+        $html = '<nav aria-label="Halaman data"><ul class="pagination justify-content-end flex-wrap">';
+        $html .= tombol_halaman(1, 'First', 'Halaman pertama', $awal);
+        $html .= tombol_halaman(max(1, $hlm - 1), '&laquo;', 'Halaman sebelumnya', $awal);
+        //tampilkan 1 halaman ke kiri dan ke kanan dari halaman yang aktif
+        for ($i = max(1, $hlm - 1); $i <= min($jumlah_page, $hlm + 1); $i++) {
+            $html .= tombol_halaman($i, $i, 'Halaman ' . $i, ($i == $hlm) ? 'active' : '');
+        }
+        $html .= tombol_halaman(min($jumlah_page, $hlm + 1), '&raquo;', 'Halaman berikutnya', $akhir);
+        $html .= tombol_halaman($jumlah_page, 'Last', 'Halaman terakhir', $akhir);
+        return $html . '</ul></nav>';
     }
 }
 

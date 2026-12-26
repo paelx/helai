@@ -18,13 +18,13 @@ CREATE TABLE `user` (
   UNIQUE KEY `username` (`username`)
 );
 
--- pengganti tabel article: judul -> nama, isi -> deskripsi, ditambah harga dan ukuran
+-- pengganti tabel article: judul -> nama, isi -> type, ditambah harga dan ukuran
 CREATE TABLE `product` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
   `nama` VARCHAR(100) NOT NULL,
   `harga` INT(11) NOT NULL DEFAULT 0,
+  `type` VARCHAR(100) NOT NULL,
   `ukuran` VARCHAR(100) NOT NULL,
-  `deskripsi` TEXT NOT NULL,
   `gambar` TEXT NOT NULL,
   `tanggal` DATETIME NOT NULL,
   `username` VARCHAR(50) NOT NULL,
@@ -42,20 +42,17 @@ CREATE TABLE `gallery` (
 -- akun login: username admin, password 123 (disimpan dalam bentuk hash)
 INSERT INTO `user` (`username`, `password`, `foto`) VALUES ('admin', '$2y$10$qqNVlw9GtBIY59yOR0.Avupm/1uyDCUIffQihTSUwz93ie29x3AZa', '');
 
-INSERT INTO `product` (`nama`, `harga`, `ukuran`, `deskripsi`, `gambar`, `tanggal`, `username`) VALUES
-('Kaos Katun Polos', 89000, 'S, M, L, XL', 'Kaos putih berbahan katun yang adem, cocok untuk dipakai setiap hari.', 'produk-kaos.jpg', '2026-12-20 10:08:00', 'admin'),
-('Kemeja Oxford', 189000, 'S, M, L, XL', 'Kemeja lengan panjang biru muda dengan satu saku dada.', 'produk-kemeja.jpg', '2026-12-20 10:07:00', 'admin'),
-('Hoodie Fleece', 249000, 'M, L, XL', 'Hoodie hangat berbahan fleece dengan saku depan yang lebar.', 'produk-hoodie.jpg', '2026-12-20 10:06:00', 'admin'),
-('Jaket Denim', 329000, 'M, L, XL', 'Jaket denim dengan jahitan kuning dan dua saku dada.', 'produk-jaket.jpg', '2026-12-20 10:05:00', 'admin'),
-('Sweater Garis', 219000, 'S, M, L', 'Sweater rajut motif garis hijau dengan kerah bulat.', 'produk-sweater.jpg', '2026-12-20 10:04:00', 'admin'),
-('Celana Jeans Lurus', 279000, '28, 30, 32, 34', 'Celana jeans biru tua dengan potongan lurus.', 'produk-jeans.jpg', '2026-12-20 10:03:00', 'admin'),
-('Rok Plisket', 159000, 'S, M, L', 'Rok lipit warna marun yang ringan dan jatuh.', 'produk-rok.jpg', '2026-12-20 10:02:00', 'admin'),
-('Dress Polkadot', 239000, 'S, M, L', 'Dress merah motif polkadot tanpa lengan.', 'produk-dress.jpg', '2026-12-20 10:01:00', 'admin');
+INSERT INTO `product` (`nama`, `harga`, `type`, `ukuran`, `gambar`, `tanggal`, `username`) VALUES
+('Kaos Summer Space', 89000, 'Lengan pendek, warna hitam', 'S, M, L, XL', 'produk-space.jpg', '2026-12-26 10:08:00', 'admin'),
+('Kaos Naga', 89000, 'Lengan pendek, warna hijau army', 'S, M, L, XL', 'produk-naga.jpg', '2026-12-26 10:07:00', 'admin'),
+('Kaos California Summer', 89000, 'Lengan pendek, warna navy', 'S, M, L, XL', 'produk-california.jpg', '2026-12-26 10:06:00', 'admin'),
+('Kaos Fresh Noodles', 89000, 'Lengan pendek, warna hitam', 'S, M, L, XL', 'produk-mie.jpg', '2026-12-26 10:05:00', 'admin'),
+('Kaos Naga Kembar', 89000, 'Lengan pendek, warna hitam', 'S, M, L, XL', 'produk-duel.jpg', '2026-12-26 10:04:00', 'admin'),
+('Kaos Bambu Japan', 89000, 'Lengan pendek, warna hitam', 'S, M, L, XL', 'produk-bambu.jpg', '2026-12-26 10:03:00', 'admin'),
+('Kaos Greater Than Ever', 89000, 'Lengan pendek, warna hitam', 'S, M, L, XL', 'produk-greater.jpg', '2026-12-26 10:02:00', 'admin'),
+('Kaos Harimau Naga', 89000, 'Lengan pendek, warna hitam', 'S, M, L, XL', 'produk-harimau.jpg', '2026-12-26 10:01:00', 'admin');
 
 INSERT INTO `gallery` (`gambar`, `tanggal`, `username`) VALUES
-('galeri-1.jpg', '2026-12-20 09:06:00', 'admin'),
-('galeri-2.jpg', '2026-12-20 09:05:00', 'admin'),
-('galeri-3.jpg', '2026-12-20 09:04:00', 'admin'),
-('galeri-4.jpg', '2026-12-20 09:03:00', 'admin'),
-('galeri-5.jpg', '2026-12-20 09:02:00', 'admin'),
-('galeri-6.jpg', '2026-12-20 09:01:00', 'admin');
+('galeri-1.jpg', '2026-12-26 09:03:00', 'admin'),
+('galeri-2.jpg', '2026-12-26 09:02:00', 'admin'),
+('galeri-3.jpg', '2026-12-26 09:01:00', 'admin');

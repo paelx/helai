@@ -1,14 +1,19 @@
-<div class="container">
-    <form action="" method="post">
-        <?= csrf_input() ?>
-        <input type="password" name="password_lama" class="form-control my-4 py-2 rounded-4" placeholder="Password Lama" required />
-        <input type="password" name="password_baru" class="form-control my-4 py-2 rounded-4" placeholder="Password Baru" required />
-        <input type="password" name="password_baru_konfirmasi" class="form-control my-4 py-2 rounded-4" placeholder="Konfirmasi Password Baru" required />
-        <div class="text-center my-3 d-grid">
-            <input type="submit" value="Ganti Password" name="simpan" class="btn btn-primary rounded-4">
-        </div>
-    </form>
-</div>
+<form action="" method="post" class="isian">
+    <?= csrf_input() ?>
+    <div class="mb-3">
+        <label for="password_lama" class="form-label">Password lama</label>
+        <input type="password" id="password_lama" name="password_lama" class="form-control" autocomplete="current-password" required>
+    </div>
+    <div class="mb-3">
+        <label for="password_baru" class="form-label">Password baru</label>
+        <input type="password" id="password_baru" name="password_baru" class="form-control" autocomplete="new-password" required>
+    </div>
+    <div class="mb-3">
+        <label for="password_baru_konfirmasi" class="form-label">Ulangi password baru</label>
+        <input type="password" id="password_baru_konfirmasi" name="password_baru_konfirmasi" class="form-control" autocomplete="new-password" required>
+    </div>
+    <input type="submit" value="Ganti Password" name="simpan" class="btn btn-primary mt-2">
+</form>
 
 <?php
 //jika tombol Reset Password diklik

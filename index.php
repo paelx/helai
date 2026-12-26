@@ -1,325 +1,176 @@
 <?php
 include "koneksi.php";
+
+$product = $conn->query("SELECT * FROM product ORDER BY tanggal DESC")->fetch_all(MYSQLI_ASSOC);
+
+//gallery hanya menampilkan gambar yang filenya memang ada di folder img/
+$gallery = [];
+$hasil = $conn->query("SELECT * FROM gallery ORDER BY tanggal DESC");
+while ($row = $hasil->fetch_assoc()) {
+  if ($row["gambar"] != '' && file_exists('img/' . $row["gambar"])) {
+    $gallery[] = $row["gambar"];
+  }
+}
+
+//GANTI dengan data anggota kelompok 1, foto disimpan di folder img/
+$anggota = [
+  ["nama" => "[ISI NAMA ANGGOTA 1]", "nim" => "[ISI NIM]", "foto" => "profile.jpg"],
+  ["nama" => "[ISI NAMA ANGGOTA 2]", "nim" => "[ISI NIM]", "foto" => "profile.jpg"],
+  ["nama" => "[ISI NAMA ANGGOTA 3]", "nim" => "[ISI NIM]", "foto" => "profile.jpg"],
+];
 ?>
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-bs-theme="light">
 
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>HELAI | Toko Pakaian</title>
   <link rel="icon" href="img/logo.png" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@700;800&display=swap" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/main.js"></script>
 </head>
 
 <body>
   <!-- nav begin -->
-  <nav class="navbar navbar-expand-sm bg-body-tertiary sticky-top">
-    <div class="container">
-      <a class="navbar-brand" href="#">HELAI</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 text-dark">
-          <li class="nav-item">
-            <a class="nav-link" href="#">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#product">Product</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#gallery">Gallery</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#schedule">Jam Buka</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#aboutme">About Me</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="login.php" >Login</a>
-          </li>
-          <button type="button" class="btn btn-dark theme" id="dark" title="dark">
-            <i class="bi bi-moon-stars-fill"></i>
-          </button>
-          <button type="button" class="btn btn-primary theme" id="light" title="light">
-            <i class="bi bi-brightness-high"></i>
-          </button>
-        </ul>
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-md navbar-helai" data-bs-theme="dark" aria-label="Menu utama">
+      <div class="container">
+        <a class="navbar-brand" href="#hero"><img src="img/logo.png" width="40" height="40" alt="" />HELAI</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Buka menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav ms-auto gap-md-2">
+            <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#product">Product</a></li>
+            <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+            <li class="nav-item"><a class="nav-link" href="#aboutme">About Me</a></li>
+            <li class="nav-item"><a class="nav-link" href="login.php">Login</a></li>
+            <li class="nav-item"><button type="button" class="tombol-tema" id="tombolTema" aria-label="Ganti tema"></button></li>
+          </ul>
+        </div>
       </div>
-    </div>
-  </nav>
+    </nav>
+  </header>
   <!-- nav end -->
-  <!-- hero begin -->
-  <section id="hero" class="text-center p-5 bg-primary-subtle text-sm-start">
-    <div class="container">
-      <div class="d-sm-flex flex-sm-row-reverse align-items-center">
-        <img src="img/banner.jpg" class="img-fluid rounded" width="400" alt="Koleksi pakaian HELAI" />
+  <main>
+    <!-- hero begin -->
+    <section id="hero" class="hero">
+      <div class="hero-gambar">
+        <img src="img/banner.jpg" width="1200" height="900" fetchpriority="high" alt="Lima kaos bergambar tergantung di rel: Summer Space, Bambu Japan, Naga, Naga Kembar, dan Fresh Noodles" />
+      </div>
+      <div class="hero-teks">
+        <h1>Baju Enak Dipakai dari Senin sampai Minggu</h1>
+        <p class="my-3">Kaos dengan gambar besar di punggung, untuk kuliah dan jalan santai.</p>
+        <a href="#product" class="btn btn-primary btn-lg">Lihat semua kaos</a>
+        <p class="hero-waktu mt-4 mb-0"><span id="tanggal"></span><span id="jam"></span></p>
+      </div>
+    </section>
+    <!-- hero end -->
+    <!-- product begin -->
+    <section id="product" class="bagian pb-0">
+      <div class="container pb-4">
+        <h2>Product</h2>
+      </div>
+      <?php if (count($product) == 0) { ?>
+        <p class="container pb-5">Belum ada product. Tambahkan lewat halaman admin, menu Product.</p>
+      <?php } ?>
+      <div class="etalase">
+        <?php foreach ($product as $row) { ?>
+          <article class="produk">
+            <?php if ($row["gambar"] != '' && file_exists('img/' . $row["gambar"])) { ?>
+              <img src="img/<?= e($row["gambar"]) ?>" width="800" height="1000" loading="lazy" alt="<?= e($row["nama"]) ?>" />
+            <?php } else { ?>
+              <div class="produk-kosong">Belum ada gambar</div>
+            <?php } ?>
+            <div class="produk-info">
+              <h3><?= e($row["nama"]) ?></h3>
+              <!-- deskripsi product: harga, type, ukuran -->
+              <p class="harga"><?= rupiah($row["harga"]) ?></p>
+              <dl>
+                <dt>Type</dt>
+                <dd><?= e($row["type"]) ?></dd>
+                <dt>Ukuran</dt>
+                <dd><?= e($row["ukuran"]) ?></dd>
+              </dl>
+            </div>
+          </article>
+        <?php } ?>
+      </div>
+    </section>
+    <!-- product end -->
+    <!-- gallery begin (gambar product tanpa harga) -->
+    <section id="gallery" class="bagian bagian-gallery">
+      <div class="container gallery-tata">
         <div>
-          <h1 class="fw-bold display-4">
-            Baju Enak Dipakai dari Senin sampai Minggu
-          </h1>
-          <h4 class="lead display-6">
-            Kaos, kemeja, denim, rok, dan dress untuk kuliah, kerja, dan jalan santai
-          </h4>
-          <h6>
-            <span id="tanggal"></span>
-            <span id="jam"></span>
-          </h6>
+          <h2 class="mb-4">Gallery</h2>
+          <?php if (count($gallery) == 0) { ?>
+            <p>Belum ada gambar. Tambahkan lewat halaman admin, menu Gallery.</p>
+          <?php } ?>
+          <div class="gallery-kecil">
+            <?php foreach ($gallery as $i => $gambar) { ?>
+              <button type="button" data-bs-target="#carouselGallery" data-bs-slide-to="<?= $i ?>" class="<?= ($i == 0) ? 'active' : '' ?>" <?= ($i == 0) ? 'aria-current="true"' : '' ?> aria-label="Tampilkan gambar <?= $i + 1 ?>">
+                <img src="img/<?= e($gambar) ?>" width="120" height="90" loading="lazy" alt="" />
+              </button>
+            <?php } ?>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
-  <!-- hero end -->
-  <!-- product begin -->
-  <section id="product" class="text-center p-5">
-    <div class="container">
-      <h1 class="fw-bold display-4 pb-3">Product</h1>
-      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4 justify-content-center">
-        <?php
-        $sql = "SELECT * FROM product ORDER BY tanggal DESC";
-        $hasil = $conn->query($sql);
-
-        while ($row = $hasil->fetch_assoc()) {
-        ?>
-          <div class="col">
-            <div class="card h-100">
-              <?php if ($row["gambar"] != '' && file_exists('img/' . $row["gambar"])) { ?>
-                <img src="img/<?= e($row["gambar"]) ?>" class="card-img-top" alt="<?= e($row["nama"]) ?>" />
+        <?php if (count($gallery) > 0) { ?>
+          <div id="carouselGallery" class="carousel slide">
+            <div class="carousel-inner">
+              <?php foreach ($gallery as $i => $gambar) { ?>
+                <div class="carousel-item <?= ($i == 0) ? 'active' : '' ?>">
+                  <img src="img/<?= e($gambar) ?>" class="d-block" width="1200" height="900" loading="lazy" alt="Gambar gallery <?= $i + 1 ?>" />
+                </div>
               <?php } ?>
-              <div class="card-body">
-                <h5 class="card-title"><?= e($row["nama"]) ?></h5>
-                <p class="card-text"><?= nl2br(e($row["deskripsi"])) ?></p>
-                <?php foreach (explode(",", $row["ukuran"]) as $ukuran) { ?>
-                  <span class="badge text-bg-light border"><?= e(trim($ukuran)) ?></span>
-                <?php } ?>
-              </div>
-              <div class="card-footer">
-                <strong><?= rupiah($row["harga"]) ?></strong>
-              </div>
             </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselGallery" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Gambar sebelumnya</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselGallery" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Gambar berikutnya</span>
+            </button>
           </div>
-        <?php
-        }
-        ?>
+        <?php } ?>
       </div>
-    </div>
-  </section>
-  <!-- product end -->
-  <!-- gallery begin -->
-  <section id="gallery" class="text-center p-5 bg-primary-subtle">
-    <div class="container">
-      <h1 class="fw-bold display-4 pb-3">Gallery</h1>
-      <div id="carouselExample" class="carousel slide">
-        <div class="carousel-inner">
-          <?php
-          $sql2 = "SELECT * FROM gallery ORDER BY tanggal DESC";
-          $hasil2 = $conn->query($sql2);
-
-          $no2 = 1;
-          while ($row2 = $hasil2->fetch_assoc()) {
-          ?>
-            <div class="carousel-item <?= ($no2 == 1) ? 'active' : '' ?>">
-              <img src="img/<?= e($row2['gambar']) ?>" class="d-block w-100" alt="Gallery <?= $no2 ?>" />
+    </section>
+    <!-- gallery end -->
+    <!-- about me begin (anggota kelompok) -->
+    <section id="aboutme" class="bagian">
+      <div class="container">
+        <h2>About Me</h2>
+        <p class="mb-5">Kelompok 1, Program Studi Teknik Informatika, <a href="https://dinus.ac.id/">Universitas Dian Nuswantoro</a></p>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+          <?php foreach ($anggota as $a) { ?>
+            <div class="col">
+              <div class="label-baju">
+                <img src="img/<?= e($a["foto"]) ?>" width="400" height="400" loading="lazy" alt="Foto <?= e($a["nama"]) ?>" />
+                <h3><?= e($a["nama"]) ?></h3>
+                <p class="mb-0"><?= e($a["nim"]) ?></p>
+              </div>
             </div>
-          <?php
-            $no2++;
-          }
-          ?>
+          <?php } ?>
         </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Previous</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Next</span>
-        </button>
       </div>
-    </div>
-  </section>
-  <!-- gallery end -->
-  <!-- schedule begin -->
-  <section id="schedule" class="text-center p-5">
-    <div class="container">
-      <h1 class="fw-bold display-4 pb-3">Jam Buka</h1>
-      <div class="row row-cols-1 row-cols-md-4 g-4 justify-content-center">
-        <?php
-        //jadwal toko, ubah sesuai kebutuhan
-        $jadwal = [
-          "SENIN" => ["Toko buka<br />09.00-20.00"],
-          "SELASA" => ["Toko buka<br />09.00-20.00", "Pengiriman pesanan<br />15.00"],
-          "RABU" => ["Toko buka<br />09.00-20.00"],
-          "KAMIS" => ["Toko buka<br />09.00-20.00", "Pengiriman pesanan<br />15.00"],
-          "JUMAT" => ["Toko buka<br />13.00-20.00"],
-          "SABTU" => ["Toko buka<br />09.00-21.00", "Pengiriman pesanan<br />12.00"],
-          "MINGGU" => ["Tutup"],
-        ];
-        foreach ($jadwal as $hari => $daftar) {
-        ?>
-          <div class="col">
-            <div class="card h-100">
-              <div class="card-header bg-primary text-white"><?= $hari ?></div>
-              <ul class="list-group list-group-flush">
-                <?php foreach ($daftar as $isi) { ?>
-                  <li class="list-group-item"><?= $isi ?></li>
-                <?php } ?>
-              </ul>
-            </div>
-          </div>
-        <?php } ?>
-      </div>
-    </div>
-  </section>
-  <!-- schedule end -->
-  <!-- about me begin -->
-  <section id="aboutme" class="text-center p-5 bg-primary-subtle">
-    <div class="container">
-      <h1 class="fw-bold display-4 pb-3">About Me</h1>
-      <div class="row row-cols-1 row-cols-md-3 g-4 justify-content-center">
-        <?php
-        //GANTI dengan data anggota kelompok 1, foto disimpan di folder img/
-        $anggota = [
-          ["nama" => "Nama Anggota 1", "nim" => "A11.2025.xxxxx", "foto" => "profile.jpg"],
-          ["nama" => "Nama Anggota 2", "nim" => "A11.2025.xxxxx", "foto" => "profile.jpg"],
-          ["nama" => "Nama Anggota 3", "nim" => "A11.2025.xxxxx", "foto" => "profile.jpg"],
-        ];
-        foreach ($anggota as $a) {
-        ?>
-          <div class="col">
-            <img src="img/<?= e($a["foto"]) ?>" class="rounded-circle border shadow mb-3" width="180" height="180" style="object-fit: cover;" alt="<?= e($a["nama"]) ?>" />
-            <h3 class="lead"><?= e($a["nim"]) ?></h3>
-            <h4 class="fw-bold"><?= e($a["nama"]) ?></h4>
-          </div>
-        <?php } ?>
-      </div>
-      <div class="pt-4">
-        Program Studi Teknik Informatika<br />
-        <a href="https://dinus.ac.id/" class="fw-bold text-decoration-none">Universitas Dian Nuswantoro</a>
-      </div>
-    </div>
-  </section>
-  <!-- about me end -->
+    </section>
+    <!-- about me end -->
+  </main>
   <!-- footer begin -->
-  <footer id="footer" class="text-center p-5">
-    <div>
-      <a href="https://www.instagram.com/"><i class="bi bi-instagram h2 p-2"></i></a>
-      <a href="https://twitter.com/"><i class="bi bi-twitter h2 p-2"></i></a>
+  <footer class="footer-helai py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span>HELAI, Kelompok 1 &copy; 2026</span>
+      <a href="#hero">Kembali ke atas</a>
     </div>
-    <div>HELAI, Kelompok 1 &copy; 2026</div>
   </footer>
   <!-- footer end -->
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
-  <script type="text/javascript">
-    window.setTimeout("tampilWaktu()", 1000);
-
-    function tampilWaktu() {
-      var waktu = new Date();
-      var bulan = waktu.getMonth() + 1;
-
-      setTimeout("tampilWaktu()", 1000);
-      document.getElementById("tanggal").innerHTML =
-        waktu.getDate() + "/" + bulan + "/" + waktu.getFullYear();
-      document.getElementById("jam").innerHTML =
-        waktu.getHours() +
-        ":" +
-        waktu.getMinutes() +
-        ":" +
-        waktu.getSeconds();
-    }
-  </script>
-  <script type="text/javascript">
-    document.getElementById("dark").onclick = function() {
-      document.body.style.backgroundColor = "black";
-
-      document
-        .getElementById("hero")
-        .classList.remove("bg-primary-subtle", "text-black");
-      document
-        .getElementById("hero")
-        .classList.add("bg-secondary", "text-white");
-
-      document
-        .getElementById("gallery")
-        .classList.remove("bg-primary-subtle", "text-black");
-      document
-        .getElementById("gallery")
-        .classList.add("bg-secondary", "text-white");
-
-      document
-        .getElementById("aboutme")
-        .classList.remove("bg-primary-subtle", "text-black");
-      document
-        .getElementById("aboutme")
-        .classList.add("bg-secondary", "text-white");
-
-      document.getElementById("footer").classList.remove("text-black");
-      document.getElementById("footer").classList.add("text-white");
-
-      document.getElementById("product").classList.remove("text-black");
-      document.getElementById("product").classList.add("text-white");
-
-      document.getElementById("schedule").classList.remove("text-black");
-      document.getElementById("schedule").classList.add("text-white");
-
-      const collection = document.getElementsByClassName("card");
-      for (let i = 0; i < collection.length; i++) {
-        collection[i].classList.add("bg-secondary", "text-white");
-      }
-
-      const collection2 = document.getElementsByClassName("list-group-item");
-      for (let i = 0; i < collection2.length; i++) {
-        collection2[i].classList.add("bg-secondary", "text-white");
-      }
-    };
-
-    document.getElementById("light").onclick = function() {
-      document.body.style.backgroundColor = "white";
-
-      document
-        .getElementById("hero")
-        .classList.remove("bg-secondary", "text-white");
-      document
-        .getElementById("hero")
-        .classList.add("bg-primary-subtle", "text-black");
-
-      document
-        .getElementById("gallery")
-        .classList.remove("bg-secondary", "text-white");
-      document
-        .getElementById("gallery")
-        .classList.add("bg-primary-subtle", "text-black");
-
-      document
-        .getElementById("aboutme")
-        .classList.remove("bg-secondary", "text-white");
-      document
-        .getElementById("aboutme")
-        .classList.add("bg-primary-subtle", "text-black");
-
-      document.getElementById("footer").classList.remove("text-white");
-      document.getElementById("footer").classList.add("text-black");
-
-      document.getElementById("product").classList.remove("text-white");
-      document.getElementById("product").classList.add("text-black");
-
-      document.getElementById("schedule").classList.remove("text-white");
-      document.getElementById("schedule").classList.add("text-black");
-
-      const collection = document.getElementsByClassName("card");
-      for (let i = 0; i < collection.length; i++) {
-        collection[i].classList.remove("bg-secondary", "text-white");
-      }
-
-      const collection2 = document.getElementsByClassName("list-group-item");
-      for (let i = 0; i < collection2.length; i++) {
-        collection2[i].classList.remove("bg-secondary", "text-white");
-      }
-    };
-  </script>
 </body>
 
 </html>

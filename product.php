@@ -2,54 +2,54 @@
     <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
         <!-- Button trigger modal -->
         <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalTambah">
-            <i class="bi bi-plus-lg"></i> Tambah Product
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Tambah Product
         </button>
 
         <!-- Fitur pencarian (jQuery AJAX) -->
         <div class="input-group" style="max-width: 360px;">
-            <input type="text" id="search" class="form-control" placeholder="Cari nama atau ukuran...">
-            <button type="button" id="tombolCari" class="btn btn-secondary"><i class="bi bi-search"></i> Cari</button>
+            <input type="text" id="search" class="form-control" placeholder="Nama, type, atau ukuran" aria-label="Cari product">
+            <button type="button" id="tombolCari" class="btn btn-garis"><i class="bi bi-search me-1" aria-hidden="true"></i> Cari</button>
         </div>
     </div>
     <div class="row">
         <div class="table-responsive" id="product_data">
-
+            <p class="py-4">Memuat data product...</p>
         </div>
 
         <!-- Awal Modal Tambah-->
-        <div class="modal fade" id="modalTambah" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal fade" id="modalTambah" data-bs-backdrop="static" tabindex="-1" aria-labelledby="judulTambah" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h1 class="modal-title fs-5" id="staticBackdropLabel">Tambah Product</h1>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <h2 class="modal-title fs-5" id="judulTambah">Tambah Product</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                     </div>
                     <form method="post" action="" enctype="multipart/form-data">
                         <?= csrf_input() ?>
                         <div class="modal-body">
                             <div class="mb-3">
-                                <label class="form-label">Nama Product</label>
-                                <input type="text" class="form-control" name="nama" placeholder="Contoh: Kemeja Linen" required>
+                                <label for="nama" class="form-label">Nama Product</label>
+                                <input type="text" class="form-control" id="nama" name="nama" maxlength="100" placeholder="Contoh: Kemeja Linen" required>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label">Harga (Rp)</label>
-                                <input type="number" class="form-control" name="harga" min="0" step="500" placeholder="Contoh: 189000" required>
+                                <label for="harga" class="form-label">Harga (Rp)</label>
+                                <input type="number" class="form-control" id="harga" name="harga" min="0" step="500" placeholder="Contoh: 150000" required>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label">Ukuran</label>
-                                <input type="text" class="form-control" name="ukuran" value="" placeholder="Contoh: S, M, L, XL" required>
+                                <label for="type" class="form-label">Type</label>
+                                <input type="text" class="form-control" id="type" name="type" maxlength="100" placeholder="Contoh: Katun, lengan pendek" required>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label">Deskripsi</label>
-                                <textarea class="form-control" name="deskripsi" placeholder="Tuliskan bahan dan keterangan produk" required></textarea>
+                                <label for="ukuran" class="form-label">Ukuran</label>
+                                <input type="text" class="form-control" id="ukuran" name="ukuran" maxlength="100" placeholder="Contoh: S, M, L, XL" required>
                             </div>
                             <div class="mb-3">
-                                <label class="form-label">Gambar</label>
-                                <input type="file" class="form-control" name="gambar" accept=".jpg,.jpeg,.png,.gif">
+                                <label for="gambar" class="form-label">Gambar (maks. 500KB, JPG/PNG/GIF)</label>
+                                <input type="file" class="form-control" id="gambar" name="gambar" accept=".jpg,.jpeg,.png,.gif">
                             </div>
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                            <button type="button" class="btn btn-garis" data-bs-dismiss="modal">Batal</button>
                             <input type="submit" value="Simpan" name="simpan" class="btn btn-primary">
                         </div>
                     </form>
@@ -61,7 +61,7 @@
 </div>
 
 <script>
-    $(document).ready(function() {
+    document.addEventListener("DOMContentLoaded", function() {
         load_data();
 
         //ambil data product lewat AJAX (method POST)
@@ -76,6 +76,9 @@
                 },
                 success: function(data) {
                     $('#product_data').html(data);
+                },
+                error: function() {
+                    $('#product_data').html('<div class="alert alert-danger">Data product gagal dimuat. Muat ulang halaman ini, lalu cek apakah MySQL masih menyala.</div>');
                 }
             })
         }
@@ -95,7 +98,7 @@
         //pagination: pindah halaman, kata kunci pencarian tetap dibawa
         $(document).on('click', '.halaman', function(e) {
             e.preventDefault();
-            var hlm = $(this).attr("id");
+            var hlm = $(this).data("hlm");
             load_data(hlm, $("#search").val());
         });
     });
@@ -109,7 +112,7 @@ if (isset($_POST['simpan'])) {
     $nama = $_POST['nama'];
     $harga = (int) $_POST['harga'];
     $ukuran = $_POST['ukuran'];
-    $deskripsi = $_POST['deskripsi'];
+    $type = $_POST['type'];
     $tanggal = date("Y-m-d H:i:s");
     $username = $_SESSION['username'];
     $gambar = '';
@@ -144,21 +147,21 @@ if (isset($_POST['simpan'])) {
                                 SET
                                 nama = ?,
                                 harga = ?,
+                                type = ?,
                                 ukuran = ?,
-                                deskripsi = ?,
                                 gambar = ?,
                                 tanggal = ?,
                                 username = ?
                                 WHERE id = ?");
 
-        $stmt->bind_param("sisssssi", $nama, $harga, $ukuran, $deskripsi, $gambar, $tanggal, $username, $id);
+        $stmt->bind_param("sisssssi", $nama, $harga, $type, $ukuran, $gambar, $tanggal, $username, $id);
         $simpan = $stmt->execute() && $stmt->affected_rows > 0;
     } else {
         //insert data
-        $stmt = $conn->prepare("INSERT INTO product (nama, harga, ukuran, deskripsi, gambar, tanggal, username)
+        $stmt = $conn->prepare("INSERT INTO product (nama, harga, type, ukuran, gambar, tanggal, username)
                                 VALUES (?,?,?,?,?,?,?)");
 
-        $stmt->bind_param("sisssss", $nama, $harga, $ukuran, $deskripsi, $gambar, $tanggal, $username);
+        $stmt->bind_param("sisssss", $nama, $harga, $type, $ukuran, $gambar, $tanggal, $username);
         $simpan = $stmt->execute();
     }
 

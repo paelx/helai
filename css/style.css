@@ -492,6 +492,7 @@ a.btn {
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
+  object-position: top;
   margin-bottom: 1.25rem;
 }
 

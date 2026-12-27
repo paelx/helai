@@ -43,16 +43,17 @@ CREATE TABLE `gallery` (
 INSERT INTO `user` (`username`, `password`, `foto`) VALUES ('admin', '$2y$10$qqNVlw9GtBIY59yOR0.Avupm/1uyDCUIffQihTSUwz93ie29x3AZa', '');
 
 INSERT INTO `product` (`nama`, `harga`, `type`, `ukuran`, `gambar`, `tanggal`, `username`) VALUES
-('Kaos Summer Space', 89000, 'Lengan pendek, warna hitam', 'S, M, L, XL', 'produk-space.jpg', '2026-12-26 10:08:00', 'admin'),
-('Kaos Naga', 89000, 'Lengan pendek, warna hijau army', 'S, M, L, XL', 'produk-naga.jpg', '2026-12-26 10:07:00', 'admin'),
-('Kaos California Summer', 89000, 'Lengan pendek, warna navy', 'S, M, L, XL', 'produk-california.jpg', '2026-12-26 10:06:00', 'admin'),
-('Kaos Fresh Noodles', 89000, 'Lengan pendek, warna hitam', 'S, M, L, XL', 'produk-mie.jpg', '2026-12-26 10:05:00', 'admin'),
-('Kaos Naga Kembar', 89000, 'Lengan pendek, warna hitam', 'S, M, L, XL', 'produk-duel.jpg', '2026-12-26 10:04:00', 'admin'),
-('Kaos Bambu Japan', 89000, 'Lengan pendek, warna hitam', 'S, M, L, XL', 'produk-bambu.jpg', '2026-12-26 10:03:00', 'admin'),
-('Kaos Greater Than Ever', 89000, 'Lengan pendek, warna hitam', 'S, M, L, XL', 'produk-greater.jpg', '2026-12-26 10:02:00', 'admin'),
-('Kaos Harimau Naga', 89000, 'Lengan pendek, warna hitam', 'S, M, L, XL', 'produk-harimau.jpg', '2026-12-26 10:01:00', 'admin');
+('Jaket Okinawa Beach', 329000, 'Jaket coach, warna hitam', 'S, M, L, XL', 'produk-jaket-okinawa.jpg', '2026-12-27 10:08:00', 'admin'),
+('Kaos Golden Ratio', 89000, 'Lengan pendek, warna oranye', 'S, M, L, XL', 'produk-kaos-golden.jpg', '2026-12-27 10:07:00', 'admin'),
+('Polo Waffle Zip', 129000, 'Kain waffle, kerah ritsleting', 'S, M, L, XL', 'produk-polo-waffle.jpg', '2026-12-27 10:06:00', 'admin'),
+('Kaos Lifework 29', 89000, 'Lengan pendek, warna abu-abu', 'S, M, L, XL', 'produk-kaos-lifework.jpg', '2026-12-27 10:05:00', 'admin'),
+('Jaket Naga Phoenix', 329000, 'Jaket berkerah, warna hitam', 'S, M, L, XL', 'produk-jaket-naga.jpg', '2026-12-27 10:04:00', 'admin'),
+('Polo Hijau Army', 129000, 'Lengan pendek, dua kancing', 'S, M, L, XL', 'produk-polo-army.jpg', '2026-12-27 10:03:00', 'admin'),
+('Kaos TeaLinux', 89000, 'Lengan pendek, warna hitam', 'S, M, L, XL', 'produk-kaos-tealinux.jpg', '2026-12-27 10:02:00', 'admin'),
+('Kemeja Denim Hitam', 189000, 'Lengan panjang, satu saku dada', 'S, M, L, XL', 'produk-kemeja-denim.jpg', '2026-12-27 10:01:00', 'admin');
 
 INSERT INTO `gallery` (`gambar`, `tanggal`, `username`) VALUES
-('galeri-1.jpg', '2026-12-26 09:03:00', 'admin'),
-('galeri-2.jpg', '2026-12-26 09:02:00', 'admin'),
-('galeri-3.jpg', '2026-12-26 09:01:00', 'admin');
+('galeri-1.jpg', '2026-12-27 09:04:00', 'admin'),
+('galeri-2.jpg', '2026-12-27 09:03:00', 'admin'),
+('galeri-3.jpg', '2026-12-27 09:02:00', 'admin'),
+('galeri-4.jpg', '2026-12-27 09:01:00', 'admin');

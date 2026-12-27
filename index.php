@@ -61,12 +61,12 @@ $anggota = [
     <!-- hero begin -->
     <section id="hero" class="hero">
       <div class="hero-gambar">
-        <img src="img/banner.jpg" width="1200" height="900" fetchpriority="high" alt="Lima kaos bergambar tergantung di rel: Summer Space, Bambu Japan, Naga, Naga Kembar, dan Fresh Noodles" />
+        <img src="img/banner.jpg" width="1200" height="900" fetchpriority="high" alt="Jaket Okinawa Beach, kaos TeaLinux, jaket naga, polo waffle, dan kemeja denim tergantung di rel" />
       </div>
       <div class="hero-teks">
         <h1>Baju Enak Dipakai dari Senin sampai Minggu</h1>
-        <p class="my-3">Kaos dengan gambar besar di punggung, untuk kuliah dan jalan santai.</p>
-        <a href="#product" class="btn btn-primary btn-lg">Lihat semua kaos</a>
+        <p class="my-3">Kaos, polo, kemeja, dan jaket untuk kuliah dan jalan santai.</p>
+        <a href="#product" class="btn btn-primary btn-lg">Lihat semua baju</a>
         <p class="hero-waktu mt-4 mb-0"><span id="tanggal"></span><span id="jam"></span></p>
       </div>
     </section>

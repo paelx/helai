@@ -6,7 +6,7 @@
   --kuning: #f2b233;
   --kuning-tua: #dc9b17;
   --dinding: #91adc8;
-  --rel: linear-gradient(#747e8a, #72766f 18%, #a2a49f 45%, #a2a5a0 55%, #62605a 72%, #647066 80%, #82878a 92%, #768390);
+  --rel: linear-gradient(#8c99a4, #b0b2b6 18%, #f7f9fd 35%, #e0e1e4 50%, #696869 64%, #606260 80%, #929aa2);
   --latar: #f3f6fa;
   --permukaan: #ffffff;
   --garis: #ccd6e4;
@@ -218,14 +218,14 @@ a.btn {
   mask-image: linear-gradient(#000 92%, transparent);
 }
 
-/* di banner.jpg rel ada di piksel 188 sampai 205 dari 700 yang tampil */
+/* di banner.jpg rel ada di piksel 187 sampai 200 dari 700 yang tampil */
 .hero-gambar::before {
   content: "";
   position: absolute;
   right: 100%;
   width: 100vw;
-  top: calc(188 / 700 * 100%);
-  height: calc(17 / 700 * 100%);
+  top: calc(187 / 700 * 100%);
+  height: calc(13 / 700 * 100%);
   background: var(--rel);
 }
 
@@ -429,8 +429,14 @@ a.btn {
 
 .gallery-kecil {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: .5rem;
+}
+
+@media (min-width: 992px) {
+  .gallery-kecil {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .gallery-kecil button {
@@ -513,7 +519,7 @@ a.btn {
   }
 }
 
-/* ===== LOGIN: form digantung di rel, menggantikan kaos di tengah banner ===== */
+/* ===== LOGIN: form digantung di rel, menggantikan jaket di tengah banner ===== */
 .login-page {
   --lebar: max(100vw, 900px);
   --naik: calc(var(--lebar) * .06);
@@ -525,7 +531,7 @@ a.btn {
 }
 
 .login-gantung {
-  width: min(max(400px, 27vw), calc(100vw - 2rem));
+  width: min(max(400px, 29.5vw), calc(100vw - 2rem));
   margin-inline: auto;
   padding-top: calc(var(--lebar) * 187 / 1200 - var(--naik) - 12px);
   padding-bottom: 2rem;
@@ -537,8 +543,8 @@ a.btn {
   width: 100%;
   height: auto;
   margin-bottom: -10px;
-  /* menutup kaos di banner, mulai dari bawah rel */
-  background: linear-gradient(var(--dinding), var(--dinding)) 0 calc(12px + var(--lebar) * .0145) no-repeat;
+  /* menutup jaket di banner, mulai dari bawah rel */
+  background: linear-gradient(var(--dinding), var(--dinding)) 50% calc(12px + var(--lebar) * .0112) / calc(var(--lebar) * .19) 100% no-repeat;
 }
 
 .login-kartu {

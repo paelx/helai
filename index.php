@@ -14,9 +14,9 @@ while ($row = $hasil->fetch_assoc()) {
 
 //GANTI dengan data anggota kelompok 1, foto disimpan di folder img/
 $anggota = [
-  ["nama" => "[ISI NAMA ANGGOTA 1]", "nim" => "[ISI NIM]", "foto" => "profile.jpg"],
-  ["nama" => "[ISI NAMA ANGGOTA 2]", "nim" => "[ISI NIM]", "foto" => "profile.jpg"],
-  ["nama" => "[ISI NAMA ANGGOTA 3]", "nim" => "[ISI NIM]", "foto" => "profile.jpg"],
+  ["nama" => "Dimas Avrian Fachriza", "nim" => "A11.2025.16157", "foto" => "A11.2025.16157.jpg"],
+  ["nama" => "Raffael Alvaro Wira K", "nim" => "A11.2025.16229", "foto" => "A11.2025.16229.jpg"],
+  ["nama" => "Akmal Muhammad Pridianto", "nim" => "A11.2025.16458", "foto" => "A11.2025.16458.jpg"],
 ];
 ?>
 <!DOCTYPE html>

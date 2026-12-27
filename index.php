@@ -165,7 +165,7 @@ $anggota = [
   <footer class="footer-helai py-4">
     <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
       <span>HELAI, Kelompok 1 &copy; 2026</span>
-      <a href="#hero">Kembali ke atas</a>
+      <a href="#hero" class="fs-4" aria-label="Kembali ke atas" title="Kembali ke atas"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
     </div>
   </footer>
   <!-- footer end -->

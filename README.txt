@@ -7,6 +7,13 @@ Dibuat dari template pweb_4309
 4. Buka http://localhost/HELAI/
 5. Login admin: username admin, password 123
 
+Atau pakai Docker (tanpa XAMPP):
+1. Copy .env.example menjadi .env, lalu isi password database
+2. docker compose up -d --build
+3. Buka http://localhost:8000
+4. Berhenti: docker compose down
+   Ulang database dari toko_baju.sql: docker compose down -v, lalu up lagi
+
 Yang perlu diisi sendiri (index.php):
 - $anggota : nama, NIM, dan foto anggota kelompok (foto disimpan di folder img/)
 

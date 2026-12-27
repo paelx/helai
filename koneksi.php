@@ -2,10 +2,11 @@
 //jam tersimpan sesuai WIB
 date_default_timezone_set('Asia/Jakarta');
 
-$servername = "127.0.0.1";
-$username = "root";
-$password = "";
-$db = "toko_baju";
+//di Docker nilainya dari docker-compose.yml, di XAMPP memakai nilai default
+$servername = getenv("DB_HOST") ?: "127.0.0.1";
+$username = getenv("DB_USER") ?: "root";
+$password = getenv("DB_PASSWORD") ?: "";
+$db = getenv("DB_NAME") ?: "toko_baju";
 
 //create connection
 //(di PHP 8 mysqli langsung "melempar" error -> muncul HTTP 500,

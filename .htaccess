@@ -1,0 +1,11 @@
+# Dipakai oleh Apache di Docker maupun XAMPP
+Options -Indexes
+
+# file dan folder tersembunyi (.git, .env, dll.)
+RedirectMatch 404 "/\.(?!well-known)"
+
+# file project yang bukan halaman web
+RedirectMatch 404 "(?i)/(Dockerfile|docker-compose\.yml|README\.txt|[^/]+\.sql)$"
+
+# isi img/ berasal dari upload, jadi tidak boleh dijalankan sebagai PHP
+RedirectMatch 404 "(?i)/img/.*\.(php\d?|phtml|phar)"
